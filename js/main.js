@@ -1,10 +1,10 @@
 {
-const D = {"kind": "it", "stages": [["Pengumpulan berkas", "Upload berkas pendaftaran lewat link resmi.", false], ["Lolos berkas", "Diumumkan lewat Instagram TaxLab dan grup WhatsApp calon asisten.", false], ["Tes pengetahuan", "Perpajakan dasar + Tech Challenge. Materinya masih dikunci sampai hari-H.", true], ["Hasil tes pengetahuan", "Pengumuman hasil seleksi tertulis.", false], ["Tes design & wawancara", "Tes design, lanjut wawancara.", false], ["Hasil wawancara 1", "Pengumuman seleksi tahap dua.", false], ["Wawancara staff", "Tanya jawab bareng Staff Lab.", false], ["Final asisten & IT", "Pengumuman akhir Oprec 2027/2028.", false]]};
+const D = {"kind": "it", "stages": [["Pengumpulan berkas", "Upload berkas pendaftaran lewat link resmi.", false], ["Lolos berkas", "Diumumkan lewat Instagram TaxLab dan grup WhatsApp calon asisten.", false], ["Tes pengetahuan", "Perpajakan dasar + Tech Challenge. Materinya masih dikunci sampai hari-H.", true], ["Hasil tes pengetahuan", "Pengumuman hasil seleksi tertulis.", false], ["Tes design dan wawancara asisten", "Tes design, lanjut wawancara.", false], ["Hasil tes design dan wawancara asisten", "Pengumuman hasil tes design dan wawancara.", false], ["Wawancara staff", "Tanya jawab bareng Staff Lab.", false], ["Final asisten & IT", "Pengumuman akhir Oprec 2027.", false]]};
 let onScene = false, sc = null;
 const ltb = document.getElementById('ltb');
 
 // layar sempit / HP berdiri: layout responsif; layar lebar: slide 16:9 yang diskalakan
-const mq=matchMedia('(max-width: 820px), (max-aspect-ratio: 1/1)');
+const mq=matchMedia('(max-width: 820px), (max-aspect-ratio: 1/1), (max-height: 520px)');
 const isMob=()=>mq.matches;document.documentElement.classList.toggle('mob',isMob());
 Reveal.initialize({disableLayout:isMob(),fragments:!isMob(),hash:false,history:false,width:1600,height:900,margin:.04,center:false,controls:true,progress:true,
   transition:'fade',backgroundTransition:'fade',
