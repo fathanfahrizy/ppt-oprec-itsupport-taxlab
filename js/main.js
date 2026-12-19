@@ -1,5 +1,5 @@
 {
-const D = {"kind": "it", "stages": [["Pengumpulan berkas", "Upload berkas pendaftaran lewat link resmi.", false], ["Lolos berkas", "Diumumkan lewat Instagram TaxLab dan grup WhatsApp calon asisten.", false], ["Tes pengetahuan", "Perpajakan dasar + Tech Challenge. Materinya masih dikunci sampai hari-H.", true], ["Hasil tes pengetahuan", "Pengumuman hasil seleksi tertulis.", false], ["Tes design dan wawancara asisten", "Tes design, lanjut wawancara.", false], ["Hasil tes design dan wawancara asisten", "Pengumuman hasil tes design dan wawancara.", false], ["Wawancara staff", "Tanya jawab bareng Staff Lab.", false], ["Final asisten & IT", "Pengumuman akhir Oprec 2027.", false]]};
+const D = {"kind": "it", "stages": [["Pengumpulan berkas", "Upload berkas pendaftaran lewat link resmi.", false], ["Lolos berkas", "Diumumkan lewat Instagram TaxLab dan grup WhatsApp calon asisten.", false], ["Tes pengetahuan", "Perpajakan dasar, soal IT sesuai skill yang dibutuhkan, dan tes Excel.", false], ["Hasil tes pengetahuan", "Pengumuman hasil seleksi tertulis.", false], ["Tes design dan wawancara asisten", "Tes design, lanjut wawancara.", false], ["Hasil tes design dan wawancara asisten", "Pengumuman hasil tes design dan wawancara.", false], ["Wawancara staff", "Tanya jawab bareng Staff Lab.", false], ["Final asisten & IT", "Pengumuman akhir Oprec 2027.", false]]};
 let onScene = false, sc = null;
 const ltb = document.getElementById('ltb');
 
@@ -30,8 +30,12 @@ try{const q=qrcode(0,'M');q.addData('https://bit.ly/OprecTaxlab2027');q.make();
   const n=bs.filter(x=>x.dataset.req==='1'&&x.classList.contains('on')).length;cn.textContent=n;st.classList.toggle('on',n===6);const dv=document.getElementById('drv');dv.classList.toggle('on',n===6);dv.tabIndex=n===6?0:-1;}));}
 
 // skill: cuma satu yang terbuka sekaligus supaya tetap muat di slide
-{const ds=[...document.querySelectorAll('.sk details')];ds.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)ds.forEach(o=>{if(o!==d)o.open=false;});}));}
+for(const sel of ['.sk details','.pg details']){const ds=[...document.querySelectorAll(sel)];ds.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)ds.forEach(o=>{if(o!==d)o.open=false;});}));}
 
+
+// slide "Tax Laboratory itu apa sih?": pilih prodi
+{const cs=[...document.querySelectorAll('.ab .pc')],ps=[...document.querySelectorAll('.ab .pp2')];
+ cs.forEach(c=>c.addEventListener('click',()=>{cs.forEach(x=>{const on=x===c;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});ps.forEach(p=>p.classList.toggle('on',p.dataset.k===c.dataset.k));}));}
 // poster gantung: goyang pelan, drag buat muter, klik buat balik
 {const stg=document.getElementById('stg'),hg=document.getElementById('hg'),bk=document.getElementById('pbk'),pg=stg&&stg.closest('section');
  if(stg){try{const q=qrcode(0,'M');q.addData('https://bit.ly/OprecTaxlab2027');q.make();document.getElementById('qr2').innerHTML=q.createSvgTag({cellSize:6,margin:0,scalable:true});}catch(e){}
